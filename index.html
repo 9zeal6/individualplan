@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Career — Personal Development</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e9a8bd;
+    --pink-dark: #c97898;
+    --pink-light: #f9dce6;
+    --cream: #fff9fa;
+    --text: #493944;
+    --muted: #9c8491;
+    --white: rgba(255,255,255,.72);
+    --shadow: 0 15px 45px rgba(185,119,145,.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: #fff5f8;
+    overflow-x: hidden;
+}
+
+/* ФОНОВЫЕ ЭФФЕКТЫ */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 15%, #f9dce8 0, transparent 35%),
+        radial-gradient(circle at 90% 30%, #f5d6e4 0, transparent 32%),
+        radial-gradient(circle at 50% 100%, #fce8ed 0, transparent 40%),
+        #fff8fa;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .55;
+    animation: float 12s ease-in-out infinite;
+}
+
+.blob.one {
+    width: 350px;
+    height: 350px;
+    background: #f3c4d5;
+    top: 10%;
+    right: -120px;
+}
+
+.blob.two {
+    width: 250px;
+    height: 250px;
+    background: #f9dce5;
+    bottom: 10%;
+    left: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(35px,-35px) scale(1.12); }
+}
+
+/* НАВИГАЦИЯ */
+
+nav {
+    width: min(1200px, 92%);
+    margin: 25px auto;
+    padding: 16px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(20px);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    animation: slideDown .8s ease both;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -1px;
+}
+
+.logo span { color: var(--pink-dark); }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
+.nav-button {
+    background: var(--pink-dark);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: #b96888;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #e9a8bd80;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+.hero {
+    min-height: 490px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+    padding: 65px 0;
+}
+
+.hero-content {
+    animation: reveal 1s .2s both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8e2e9;
+    color: var(--pink-dark);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--pink-dark);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--pink-dark);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.08;
+    margin: 25px 0;
+    letter-spacing: -2px;
+}
+
+h1 em {
+    color: var(--pink-dark);
+    font-weight: 600;
+}
+
+.hero-description {
+    max-width: 500px;
+    line-height: 1.9;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 15px 23px;
+    border-radius: 15px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .35s;
+}
+
+.primary-btn {
+    color: white;
+    background: linear-gradient(135deg, #d98eaa, #bd6e8f);
+    box-shadow: 0 10px 25px #d98eaa55;
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px #d98eaa80;
+}
+
+.secondary-btn {
+    color: var(--pink-dark);
+    background: white;
+    border: 1px solid #f1d4df;
+}
+
+.secondary-btn:hover {
+    transform: translateY(-5px);
+    background: #fff0f5;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ДЕКОРАТИВНЫЙ КРУГ */
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: reveal 1.2s .4s both;
+}
+
+.orbit {
+    width: 330px;
+    height: 330px;
+    border: 1px solid #e8bdcc;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotate 35s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px dashed #e6b5c7;
+    border-radius: 50%;
+}
+
+.orbit-inner {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f8dce6, #e6a9c0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 70px #d98eaa55;
+    animation: pulse 4s ease-in-out infinite;
+    font-size: 65px;
+}
+
+.orbit-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #c97898;
+    border: 5px solid #fff5f8;
+    border-radius: 50%;
+    top: 35px;
+    left: 50%;
+}
+
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+/* СЕКЦИИ */
+
+section { padding: 65px 0; }
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* КАРТОЧКИ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 27px;
+    border-radius: 23px;
+    background: var(--white);
+    border: 1px solid white;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(15px);
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: #f7dce6;
+    border-radius: 50%;
+    right: -45px;
+    bottom: -50px;
+    opacity: .4;
+    transition: .5s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.015);
+    box-shadow: 0 25px 50px #c9789828;
+    border-color: #efc8d7;
+}
+
+.card:hover::after {
+    transform: scale(2);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    background: #f8e1e9;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+    transition: .4s;
+}
+
+.card:hover .card-icon {
+    transform: rotate(-10deg) scale(1.12);
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* ПЛАН */
+
+.timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: 8%;
+    width: 84%;
+    height: 2px;
+    background: linear-gradient(90deg, #f3c8d7, #c97898);
+}
+
+.timeline-item { position: relative; }
+
+.timeline-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d98eaa;
+    border: 7px solid #fff0f5;
+    box-shadow: 0 0 0 1px #e8bdcc;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 25px;
+}
+
+.timeline-card {
+    padding: 20px;
+    background: rgba(255,255,255,.7);
+    border-radius: 18px;
+    border: 1px solid white;
+    min-height: 180px;
+    transition: .35s;
+}
+
+.timeline-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.timeline-card span {
+    font-size: 10px;
+    color: var(--pink-dark);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.timeline-card h3 {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.timeline-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* ПРОГРЕСС */
+
+.progress-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.progress-card {
+    padding: 30px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid white;
+    border-radius: 23px;
+    box-shadow: var(--shadow);
+}
+
+.progress-card h3 { margin-bottom: 25px; }
+
+.progress-row { margin-bottom: 23px; }
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.progress-info span:last-child { color: var(--pink-dark); }
+
+.progress-track {
+    height: 9px;
+    background: #f5e4eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #efc0d1, #c97898);
+    border-radius: 20px;
+    transition: width 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ЧЕК-ЛИСТ */
+
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 13px;
+    background: #fff7fa;
+    font-size: 12px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.check-item:hover {
+    background: #f9e5ed;
+    transform: translateX(5px);
+}
+
+.check-item input {
+    accent-color: #c97898;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.check-item.done span {
+    text-decoration: line-through;
+    color: #bba8b1;
+}
+
+/* ФИНАЛ */
+
+.quote {
+    text-align: center;
+    padding: 65px 30px;
+    background: linear-gradient(135deg, #f8e0e9, #f3cad9);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+}
+
+.quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 40px);
+    line-height: 1.4;
+}
+
+.quote span {
+    display: block;
+    margin-top: 20px;
+    color: #a76d84;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 10px;
+    color: #b49ba7;
+    font-size: 11px;
+}
+
+/* ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ */
+
+.hidden {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.hidden.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description { margin: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { margin-top: 20px; }
+
+    .cards { grid-template-columns: 1fr 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .timeline::before { display: none; }
+    .progress-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 550px) {
+    .nav-links { display: none; }
+    .cards, .timeline { grid-template-columns: 1fr; }
+    .orbit { width: 260px; height: 260px; }
+    .orbit-inner { width: 165px; height: 165px; }
+    .section-heading h2 { font-size: 31px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+</div>
+
+<nav>
+    <div class="logo">MY<span>.</span>CAREER</div>
+    <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#plan">План развития</a>
+        <a href="#skills">Навыки</a>
+        <a href="#progress">Прогресс</a>
+    </div>
+    <a href="#plan" class="nav-button">Мой план ↗</a>
+</nav>
+
+<main class="container">
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Personal development plan</div>
+            <h1>Моё будущее<br>начинается <em>сейчас.</em></h1>
+            <p class="hero-description">
+                Персональная стратегия профессионального развития.
+                Моя цель — получить практический опыт, раскрыть свои
+                способности и сделать первые шаги к успешной карьере
+                в юридической сфере.
+            </p>
+            <div class="hero-actions">
+                <a href="#plan" class="primary-btn">Посмотреть план ↗</a>
+                <a href="#about" class="secondary-btn">Узнать больше</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit">
+                <div class="orbit-inner">✦</div>
+                <div class="orbit-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="hidden">
+        <div class="section-heading">
+            <div class="section-label">01 / About me</div>
+            <h2>Точка отправления</h2>
+            <p>Сильные стороны, возможности и направления развития.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">✧</div>
+                <h3>Мои сильные стороны</h3>
+                <p>Ответственность, внимательность к деталям, способность работать с информацией, коммуникабельность и желание развиваться.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">♡</div>
+                <h3>Зоны роста</h3>
+                <p>Недостаток практического опыта, необходимость развивать профессиональную уверенность, навыки делового общения и публичных выступлений.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <h3>Моя цель</h3>
+                <p>В течение года найти и пройти стажировку в юридической фирме или государственном учреждении.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="plan" class="hidden">
+        <div class="section-heading">
+            <div class="section-label">02 / Roadmap</div>
+            <h2>Мой путь к цели</h2>
+            <p>Четыре этапа профессионального развития на ближайший год.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span>ЭТАП 01</span>
+                    <h3>Подготовка</h3>
+                    <p>Изучение рынка стажировок, составление резюме и определение интересующих направлений права.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span>ЭТАП 02</span>
+                    <h3>Развитие навыков</h3>
+                    <p>Практика составления документов, изучение законодательства и участие в учебных проектах.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span>ЭТАП 03</span>
+                    <h3>Поиск стажировки</h3>
+                    <p>Отправка резюме, подготовка к собеседованиям и общение с потенциальными работодателями.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <span>ЭТАП 04</span>
+                    <h3>Первый опыт</h3>
+                    <p>Прохождение стажировки, выполнение практических задач и получение обратной связи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="hidden">
+        <div class="section-heading">
+            <div class="section-label">03 / Growth</div>
+            <h2>Модель 70 / 20 / 10</h2>
+            <p>Три способа, с помощью которых я буду развиваться.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">70%</div>
+                <h3>Практика</h3>
+                <p>Работа с юридическими документами, решение практических задач, участие в проектах и прохождение стажировки.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">20%</div>
+                <h3>Общение</h3>
+                <p>Обратная связь от преподавателей и специалистов, профессиональные знакомства, консультации и наставничество.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">10%</div>
+                <h3>Обучение</h3>
+                <p>Профильные курсы, вебинары, изучение законодательства, профессиональной литературы и дополнительных материалов.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="progress" class="hidden">
+        <div class="section-heading">
+            <div class="section-label">04 / My progress</div>
+            <h2>Движение вперёд</h2>
+            <p>Отмечай выполненные задачи и следи за своим развитием.</p>
+        </div>
+
+        <div class="progress-layout">
+            <div class="progress-card">
+                <h3>Мои компетенции</h3>
+
+                <div class="progress-row">
+                    <div class="progress-info"><span>Юридические знания</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" data-width="70%"></div></div>
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-info"><span>Коммуникация</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill" data-width="65%"></div></div>
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-info"><span>Работа с документами</span><span>55%</span></div>
+                    <div class="progress-track"><div class="progress-fill" data-width="55%"></div></div>
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-info"><span>Профессиональный опыт</span><span>30%</span></div>
+                    <div class="progress-track"><div class="progress-fill" data-width="30%"></div></div>
+                </div>
+                <p style="font-size:10px;color:#b49ba7;margin-top:12px;">* Условные стартовые оценки для примера.</p>
+            </div>
+
+            <div class="progress-card">
+                <h3>Мой чек-лист</h3>
+                <div class="checklist" id="checklist">
+                    <label class="check-item"><input type="checkbox"><span>Составить резюме</span></label>
+                    <label class="check-item"><input type="checkbox"><span>Найти подходящие стажировки</span></label>
+                    <label class="check-item"><input type="checkbox"><span>Подготовить сопроводительное письмо</span></label>
+                    <label class="check-item"><input type="checkbox"><span>Отправить первые заявки</span></label>
+                    <label class="check-item"><input type="checkbox"><span>Подготовиться к собеседованию</span></label>
+                    <label class="check-item"><input type="checkbox"><span>Получить место стажировки</span></label>
+                </div>
+                <p id="check-progress" style="margin-top:20px;font-size:12px;color:#bd7892;font-weight:800;">Выполнено: 0 из 6</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hidden">
+        <div class="quote">
+            <p>«Большие перемены начинаются<br>с маленьких шагов»</p>
+            <span>MY PERSONAL DEVELOPMENT JOURNEY</span>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    MY CAREER · PERSONAL DEVELOPMENT PLAN · 2027
+</footer>
+
+<script>
+// Плавное появление элементов при прокрутке
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+// Анимация полос прогресса
+const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+                bar.style.width = bar.dataset.width;
+            });
+            progressObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.progress-card').forEach(el => {
+    progressObserver.observe(el);
+});
+
+// Интерактивный чек-лист
+const checklist = document.getElementById('checklist');
+const checkboxes = checklist.querySelectorAll('input');
+const progressText = document.getElementById('check-progress');
+
+function updateChecklist() {
+    let completed = 0;
+
+    checkboxes.forEach(input => {
+        const item = input.closest('.check-item');
+        item.classList.toggle('done', input.checked);
+        if (input.checked) completed++;
+    });
+
+    progressText.textContent = `Выполнено: ${completed} из ${checkboxes.length}`;
+}
+
+checkboxes.forEach(input => {
+    input.addEventListener('change', updateChecklist);
+});
+
+// Небольшой эффект движения курсора для карточек
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.background = `
+            radial-gradient(circle at ${x}px ${y}px, #fff 0%, rgba(255,255,255,.75) 65%)
+        `;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.background = 'rgba(255,255,255,.72)';
+    });
+});
+</script>
+
+</body>
+</html>
